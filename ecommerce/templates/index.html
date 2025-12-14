@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-6">
+    {% for p in products %}
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300">
+        {% if p.image %}
+        <img src="/static/uploads/{{ p.image }}" alt="{{ p.name }}" class="h-56 w-full object-cover">
+        {% else %}
+        <div class="h-56 w-full bg-gray-200 flex items-center justify-center text-gray-400">No Image</div>
+        {% endif %}
+        <div class="p-4">
+            <h3 class="font-bold text-lg mb-1">{{ p.name }}</h3>
+            {% if p.description %}
+            <p class="text-gray-600 text-sm mb-2">{{ p.description | truncate(60) }}</p>
+            {% endif %}
+            <p class="text-orange-600 font-bold text-xl mb-3">$ {{ p.price }}</p>
+            <a href="https://wa.me/{{ config.WHATSAPP_NUMBER }}?text=Interested%20in%20{{p.name}}" 
+               target="_blank"
+               class="block bg-green-500 hover:bg-green-600 transition-colors text-white text-center py-2 rounded-lg font-semibold">
+               WhatsApp
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

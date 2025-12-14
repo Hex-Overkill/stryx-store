@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stryx Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#fcd34d',   /* Bright yellow for lighting effect */
+              secondary: '#f97316',
+            },
+            boxShadow: {
+              'glow': '0 0 15px #fcd34d, 0 0 30px #fcd34d',
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-gray-900 text-white">
+
+<nav class="p-4 flex justify-between items-center bg-gray-800 shadow-glow">
+    <!-- Updated app name here -->
+    <h1 class="text-2xl font-extrabold text-primary tracking-wide">Stryx Store</h1>
+    <div class="space-x-4">
+        {% if current_user.is_authenticated %}
+        <a href="/logout" class="text-primary hover:text-secondary">Logout</a>
+        {% else %}
+        <a href="/login" class="text-primary hover:text-secondary">Login</a>
+        {% endif %}
+    </div>
+</nav>
+
+<main class="p-6">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
